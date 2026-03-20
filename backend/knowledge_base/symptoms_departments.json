@@ -1,0 +1,234 @@
+[
+  {
+    "department": "Khoa Nội",
+    "description": "Khoa Nội tổng quát – Khám và điều trị các bệnh nội khoa, bệnh mãn tính.",
+    "symptoms": [
+      "sốt kéo dài không rõ nguyên nhân",
+      "mệt mỏi kéo dài, suy nhược cơ thể",
+      "tiểu đường, đường huyết cao",
+      "huyết áp cao, huyết áp thấp",
+      "đau bụng không rõ nguyên nhân",
+      "sốt, cảm cúm thông thường",
+      "chóng mặt, hoa mắt",
+      "thiếu máu, xanh xao",
+      "sụt cân không rõ nguyên nhân",
+      "phù chân, phù tay"
+    ],
+    "keywords": ["sốt", "mệt", "tiểu đường", "huyết áp", "đau bụng", "cảm", "cúm", "chóng mặt", "thiếu máu", "sụt cân", "phù"]
+  },
+  {
+    "department": "Khoa Ngoại",
+    "description": "Khoa Ngoại tổng quát – Phẫu thuật và điều trị các bệnh lý cần can thiệp ngoại khoa.",
+    "symptoms": [
+      "chấn thương do tai nạn",
+      "vết thương hở, vết cắt sâu",
+      "khối u, bướu cổ",
+      "thoát vị bẹn, thoát vị rốn",
+      "viêm ruột thừa cấp",
+      "áp xe, nhiễm trùng cần dẫn lưu",
+      "gãy xương hở",
+      "bỏng nặng",
+      "sỏi mật cần phẫu thuật"
+    ],
+    "keywords": ["chấn thương", "vết thương", "phẫu thuật", "khối u", "bướu", "thoát vị", "ruột thừa", "áp xe", "gãy xương hở", "bỏng", "sỏi mật"]
+  },
+  {
+    "department": "Khoa Nhi",
+    "description": "Khoa Nhi – Khám và điều trị bệnh cho trẻ em dưới 16 tuổi.",
+    "symptoms": [
+      "trẻ em sốt cao",
+      "trẻ bị ho, sổ mũi kéo dài",
+      "trẻ bị tiêu chảy, nôn ói",
+      "trẻ biếng ăn, chậm lớn",
+      "trẻ bị phát ban, nổi mẩn đỏ",
+      "trẻ bị co giật khi sốt",
+      "trẻ sơ sinh vàng da",
+      "trẻ bị viêm phổi",
+      "khám sức khỏe định kỳ cho trẻ",
+      "tiêm chủng cho trẻ"
+    ],
+    "keywords": ["trẻ em", "trẻ", "bé", "con", "nhi", "sơ sinh", "em bé", "cháu", "con nhỏ"]
+  },
+  {
+    "department": "Khoa Sản",
+    "description": "Khoa Sản phụ khoa – Khám thai, sinh đẻ và các bệnh phụ khoa.",
+    "symptoms": [
+      "khám thai định kỳ",
+      "đau bụng dưới khi mang thai",
+      "ra huyết khi mang thai",
+      "đau bụng kinh dữ dội",
+      "rối loạn kinh nguyệt",
+      "khí hư bất thường",
+      "u xơ tử cung",
+      "viêm phụ khoa",
+      "mang thai cần theo dõi",
+      "sinh đẻ, chuyển dạ"
+    ],
+    "keywords": ["thai", "mang thai", "kinh nguyệt", "phụ khoa", "tử cung", "sinh", "đẻ", "sản", "bầu", "khí hư"]
+  },
+  {
+    "department": "Khoa Mắt",
+    "description": "Khoa Mắt – Khám và điều trị các bệnh về mắt.",
+    "symptoms": [
+      "mắt mờ, nhìn không rõ",
+      "đau mắt, nhức mắt",
+      "mắt đỏ, viêm kết mạc",
+      "cận thị, viễn thị, loạn thị",
+      "chảy nước mắt liên tục",
+      "mắt bị lẹo, chắp mắt",
+      "đục thủy tinh thể",
+      "tăng nhãn áp, glaucoma",
+      "nhìn đôi, nhìn mờ đột ngột"
+    ],
+    "keywords": ["mắt", "nhìn", "thị lực", "cận", "viễn", "lẹo", "thủy tinh thể", "nhãn áp", "kết mạc"]
+  },
+  {
+    "department": "Khoa Tai Mũi Họng",
+    "description": "Khoa Tai Mũi Họng – Khám và điều trị bệnh tai, mũi, họng.",
+    "symptoms": [
+      "đau họng, viêm họng",
+      "viêm amidan, sưng amidan",
+      "nghẹt mũi, sổ mũi kéo dài",
+      "viêm xoang, đau đầu vùng trán",
+      "đau tai, viêm tai giữa",
+      "ù tai, nghe kém",
+      "khàn tiếng, mất tiếng",
+      "chảy máu mũi",
+      "nuốt đau, nuốt vướng",
+      "viêm thanh quản"
+    ],
+    "keywords": ["họng", "tai", "mũi", "amidan", "xoang", "ù tai", "khàn", "nuốt", "thanh quản"]
+  },
+  {
+    "department": "Khoa Da Liễu",
+    "description": "Khoa Da Liễu – Khám và điều trị các bệnh ngoài da.",
+    "symptoms": [
+      "nổi mẩn đỏ, phát ban",
+      "ngứa da, dị ứng da",
+      "mụn trứng cá, mụn viêm",
+      "nấm da, nấm móng",
+      "vảy nến, chàm",
+      "mề đay, nổi mề đay",
+      "zona thần kinh (giời leo)",
+      "rụng tóc bất thường",
+      "nốt ruồi thay đổi, tàn nhang",
+      "viêm da cơ địa"
+    ],
+    "keywords": ["da", "ngứa", "mẩn", "mụn", "nấm", "vảy nến", "chàm", "mề đay", "zona", "rụng tóc", "dị ứng"]
+  },
+  {
+    "department": "Khoa Răng Hàm Mặt",
+    "description": "Khoa Răng Hàm Mặt – Khám và điều trị bệnh răng miệng, hàm mặt.",
+    "symptoms": [
+      "đau răng, nhức răng",
+      "sâu răng, lỗ răng",
+      "viêm nướu, chảy máu nướu",
+      "lung lay răng",
+      "sưng mặt do răng",
+      "răng khôn mọc lệch",
+      "hôi miệng kéo dài",
+      "lở miệng, nhiệt miệng",
+      "gãy răng do chấn thương"
+    ],
+    "keywords": ["răng", "nướu", "miệng", "hàm", "sâu răng", "răng khôn", "hôi miệng"]
+  },
+  {
+    "department": "Khoa Tim Mạch",
+    "description": "Khoa Tim Mạch – Khám và điều trị bệnh tim và mạch máu.",
+    "symptoms": [
+      "đau ngực, tức ngực",
+      "khó thở khi gắng sức",
+      "tim đập nhanh, hồi hộp",
+      "tim đập không đều, loạn nhịp",
+      "phù chân kèm khó thở",
+      "tăng huyết áp nặng",
+      "ngất xỉu, choáng váng",
+      "đau ngực lan ra tay trái",
+      "tím tái, khó thở nằm"
+    ],
+    "keywords": ["tim", "ngực", "tức ngực", "hồi hộp", "loạn nhịp", "ngất", "tím tái", "đau ngực"]
+  },
+  {
+    "department": "Khoa Xương Khớp",
+    "description": "Khoa Xương Khớp – Khám và điều trị bệnh cơ xương khớp.",
+    "symptoms": [
+      "đau khớp gối, khớp tay",
+      "đau lưng, đau cột sống",
+      "viêm khớp, cứng khớp buổi sáng",
+      "thoái hóa khớp",
+      "thoát vị đĩa đệm",
+      "gãy xương, chấn thương xương",
+      "đau vai gáy, cổ vai",
+      "gout, đau ngón chân cái",
+      "loãng xương",
+      "bong gân, trật khớp"
+    ],
+    "keywords": ["khớp", "xương", "lưng", "cột sống", "thoái hóa", "đĩa đệm", "vai gáy", "gout", "loãng xương", "bong gân"]
+  },
+  {
+    "department": "Khoa Thần Kinh",
+    "description": "Khoa Thần Kinh – Khám và điều trị bệnh thần kinh, não bộ.",
+    "symptoms": [
+      "đau đầu dữ dội, đau nửa đầu",
+      "chóng mặt, mất thăng bằng",
+      "tê bì tay chân",
+      "mất ngủ kéo dài",
+      "co giật, động kinh",
+      "run tay, yếu cơ",
+      "mất trí nhớ, hay quên",
+      "đau dây thần kinh",
+      "liệt mặt, méo miệng",
+      "đột quỵ, tai biến"
+    ],
+    "keywords": ["đau đầu", "chóng mặt", "tê bì", "mất ngủ", "co giật", "run", "trí nhớ", "thần kinh", "liệt", "đột quỵ", "tai biến"]
+  },
+  {
+    "department": "Khoa Hô Hấp",
+    "description": "Khoa Hô Hấp – Khám và điều trị bệnh phổi, đường hô hấp.",
+    "symptoms": [
+      "ho kéo dài trên 2 tuần",
+      "ho ra đờm, ho ra máu",
+      "khó thở, thở khò khè",
+      "hen suyễn, cơn hen",
+      "viêm phổi, viêm phế quản",
+      "đau ngực khi hít sâu",
+      "ngủ ngáy, ngưng thở khi ngủ",
+      "lao phổi, nghi lao",
+      "tràn dịch màng phổi"
+    ],
+    "keywords": ["ho", "phổi", "thở", "hen", "suyễn", "phế quản", "đờm", "ngáy", "lao"]
+  },
+  {
+    "department": "Khoa Tiêu Hóa",
+    "description": "Khoa Tiêu Hóa – Khám và điều trị bệnh đường tiêu hóa.",
+    "symptoms": [
+      "đau bụng vùng thượng vị",
+      "ợ nóng, trào ngược dạ dày",
+      "buồn nôn, nôn ói",
+      "tiêu chảy kéo dài",
+      "táo bón mãn tính",
+      "đau bụng sau khi ăn",
+      "phân có máu, phân đen",
+      "viêm loét dạ dày",
+      "sỏi mật, đau hạ sườn phải",
+      "viêm đại tràng, hội chứng ruột kích thích"
+    ],
+    "keywords": ["bụng", "dạ dày", "tiêu chảy", "táo bón", "ợ", "trào ngược", "nôn", "phân", "đại tràng", "ruột", "gan", "mật"]
+  },
+  {
+    "department": "Khoa Tiết Niệu",
+    "description": "Khoa Tiết Niệu – Khám và điều trị bệnh đường tiết niệu, thận.",
+    "symptoms": [
+      "tiểu buốt, tiểu rắt",
+      "tiểu ra máu",
+      "đau vùng thắt lưng (nghi sỏi thận)",
+      "sỏi thận, sỏi niệu quản",
+      "tiểu không tự chủ",
+      "nhiễm trùng đường tiết niệu",
+      "tiểu đêm nhiều lần",
+      "phì đại tuyến tiền liệt",
+      "đau vùng bàng quang"
+    ],
+    "keywords": ["tiểu", "thận", "sỏi thận", "bàng quang", "tiết niệu", "tiền liệt"]
+  }
+]
