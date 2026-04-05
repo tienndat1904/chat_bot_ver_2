@@ -1,0 +1,351 @@
+\documentclass[10pt,aspectratio=169]{beamer}
+
+% ====== Packages ======
+\usepackage[utf8]{inputenc}
+\usepackage[T5]{fontenc}
+\usepackage[vietnamese]{babel}
+\usepackage{lmodern}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usepackage{array}
+\usepackage{xcolor}
+
+% ====== Theme ======
+\usetheme{Madrid}
+\usecolortheme{seahorse}
+\useinnertheme{circles}
+\useoutertheme{infolines}
+
+\definecolor{medblue}{RGB}{30,90,160}
+\definecolor{medgreen}{RGB}{40,140,90}
+\setbeamercolor{structure}{fg=medblue}
+\setbeamercolor{frametitle}{fg=white,bg=medblue}
+\setbeamercolor{title}{fg=white,bg=medblue}
+
+% ====== Title ======
+\title[Chatbot Tiếp tân Y tế]{Ứng dụng AI trong Y tế \\ Chatbot Tiếp tân Trung tâm Y tế TP Cao Lãnh}
+\subtitle{Báo cáo Thực tập}
+\author[Hoàng Tiến Đạt]{Hoàng Tiến Đạt \\ \small Thực tập sinh}
+\institute[TTYT Cao Lãnh]{Trung tâm Y tế TP Cao Lãnh, tỉnh Đồng Tháp}
+\date{\today}
+
+\begin{document}
+
+% ========== SLIDE 1 ==========
+\begin{frame}
+  \titlepage
+\end{frame}
+
+% ========== SLIDE 2 ==========
+\begin{frame}{Nội dung báo cáo}
+  \tableofcontents
+\end{frame}
+
+% =========================================================
+\section{Tìm hiểu AI trong Y tế}
+% =========================================================
+
+\begin{frame}{AI trong Y tế là gì?}
+  \begin{block}{Định nghĩa}
+    Trí tuệ nhân tạo (AI) trong y tế là việc ứng dụng các thuật toán
+    và mô hình học máy nhằm hỗ trợ chẩn đoán, điều trị, quản lý
+    và chăm sóc sức khỏe người bệnh.
+  \end{block}
+  \vspace{0.3cm}
+  \begin{columns}[T]
+    \column{0.5\textwidth}
+      \textbf{Các lĩnh vực ứng dụng chính:}
+      \begin{itemize}
+        \item Chẩn đoán hình ảnh (X-quang, CT, MRI)
+        \item Phân tích bệnh án điện tử (EHR)
+        \item Hỗ trợ ra quyết định lâm sàng
+        \item Tư vấn, tiếp đón bệnh nhân
+        \item Dự đoán dịch bệnh, quản lý y tế công cộng
+      \end{itemize}
+    \column{0.5\textwidth}
+      \textbf{Công nghệ nền tảng:}
+      \begin{itemize}
+        \item Machine Learning \& Deep Learning
+        \item Xử lý ngôn ngữ tự nhiên (NLP)
+        \item Thị giác máy tính (Computer Vision)
+        \item Mô hình ngôn ngữ lớn (LLM)
+      \end{itemize}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Lợi ích thực tế của AI trong Y tế}
+  \begin{columns}[T]
+    \column{0.5\textwidth}
+      \textbf{Với bệnh viện / bác sĩ}
+      \begin{itemize}
+        \item Giảm tải công việc hành chính
+        \item Hỗ trợ chẩn đoán nhanh, chính xác
+        \item Tối ưu quy trình khám chữa bệnh
+        \item Giảm sai sót trong kê đơn, phân khoa
+      \end{itemize}
+    \column{0.5\textwidth}
+      \textbf{Với bệnh nhân}
+      \begin{itemize}
+        \item Thời gian chờ đợi ngắn hơn
+        \item Tiếp cận thông tin y tế dễ dàng
+        \item Được hướng dẫn đúng khoa khám
+        \item Trải nghiệm dịch vụ tốt hơn
+      \end{itemize}
+  \end{columns}
+  \vspace{0.4cm}
+  \begin{exampleblock}{Ví dụ điển hình}
+    IBM Watson Health, Google DeepMind Health, chatbot Ada Health,
+    hệ thống chẩn đoán hình ảnh của VinBrain (Việt Nam).
+  \end{exampleblock}
+\end{frame}
+
+% =========================================================
+\section{Xu hướng AI trong Y tế tương lai}
+% =========================================================
+
+\begin{frame}{Xu hướng AI trong Y tế tương lai}
+  \begin{columns}[T]
+    \column{0.5\textwidth}
+      \textbf{Xu hướng công nghệ}
+      \begin{itemize}
+        \item \textbf{LLM chuyên ngành y}: Med-PaLM, GPT-Med
+        \item \textbf{AI đa phương thức}: kết hợp ảnh + văn bản + tín hiệu sinh học
+        \item \textbf{Y học cá nhân hóa} dựa trên gen, dữ liệu sức khỏe
+        \item \textbf{Edge AI}: triển khai mô hình ngay tại cơ sở y tế
+      \end{itemize}
+    \column{0.5\textwidth}
+      \textbf{Xu hướng ứng dụng}
+      \begin{itemize}
+        \item Trợ lý ảo bác sĩ 24/7
+        \item Theo dõi sức khỏe từ xa (Telemedicine + AI)
+        \item Robot phẫu thuật, robot chăm sóc
+        \item Tự động hóa quy trình bệnh viện
+      \end{itemize}
+  \end{columns}
+  \vspace{0.3cm}
+  \begin{block}{Tại Việt Nam}
+    Bộ Y tế đang đẩy mạnh chuyển đổi số, triển khai bệnh án điện tử,
+    ứng dụng AI trong tiếp đón và chẩn đoán tại nhiều bệnh viện tuyến tỉnh.
+  \end{block}
+\end{frame}
+
+% =========================================================
+\section{Lý do chọn đề tài}
+% =========================================================
+
+\begin{frame}{Lý do chọn đề tài Chatbot AI Tiếp tân}
+  \begin{block}{Vấn đề thực tế tại Trung tâm Y tế}
+    \begin{itemize}
+      \item Bệnh nhân đông, thường xuyên quá tải ở khu vực tiếp đón.
+      \item Nhiều bệnh nhân \textbf{không biết nên khám khoa nào}
+            khi chỉ có triệu chứng mô tả bằng lời.
+      \item Nhân viên tiếp tân phải lặp đi lặp lại thao tác:
+            hỏi triệu chứng, hướng dẫn khoa, ghi thông tin, cấp số thứ tự.
+    \end{itemize}
+  \end{block}
+  \begin{block}{Vì sao chọn làm Chatbot AI tiếp tân?}
+    \begin{itemize}
+      \item \textbf{Giải quyết đúng điểm nghẽn}: phân luồng bệnh nhân tự động.
+      \item \textbf{Phù hợp năng lực LLM hiện nay}: hiểu tiếng Việt, phân tích triệu chứng tốt.
+      \item \textbf{Dễ triển khai thực tế}: chạy được trên máy tính của trung tâm (Ollama + Qwen3-4B).
+      \item \textbf{Có giá trị ứng dụng ngay}: rút ngắn thời gian chờ, giảm tải nhân viên.
+    \end{itemize}
+  \end{block}
+\end{frame}
+
+% =========================================================
+\section{Giới thiệu Chatbot}
+% =========================================================
+
+\begin{frame}{Giới thiệu Chatbot Tiếp tân Y tế}
+  \begin{block}{Mục tiêu}
+    Xây dựng một trợ lý ảo giúp bệnh nhân \textbf{tự đăng ký khám bệnh}
+    tại Trung tâm Y tế TP Cao Lãnh thông qua hội thoại tự nhiên bằng tiếng Việt.
+  \end{block}
+  \begin{columns}[T]
+    \column{0.5\textwidth}
+      \textbf{Chức năng chính}
+      \begin{itemize}
+        \item Phân tích triệu chứng bệnh nhân
+        \item Gợi ý khoa khám phù hợp (14 khoa)
+        \item Thu thập thông tin: họ tên, năm sinh
+        \item Tự động cấp số thứ tự
+        \item Xuất phiếu đăng ký khám (PDF)
+      \end{itemize}
+    \column{0.5\textwidth}
+      \textbf{Đặc điểm nổi bật}
+      \begin{itemize}
+        \item Hỗ trợ tiếng Việt có dấu \& không dấu
+        \item Chạy \textbf{offline} tại trung tâm
+        \item Giao diện web đơn giản, thân thiện
+        \item Bảo mật thông tin bệnh nhân
+      \end{itemize}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Cách vận hành - Luồng hội thoại}
+  \begin{center}
+  \begin{tikzpicture}[
+      node distance=0.3cm,
+      box/.style={rectangle, rounded corners, draw=medblue, fill=medblue!15,
+                  thick, minimum height=1.1cm, minimum width=2.1cm,
+                  text width=2.0cm, align=center, font=\scriptsize},
+      arr/.style={->, thick, medblue}
+    ]
+    \node[box] (s1) {Chào hỏi};
+    \node[box, right=of s1] (s2) {Hỏi triệu chứng};
+    \node[box, right=of s2] (s3) {Gợi ý khoa khám};
+    \node[box, right=of s3] (s4) {Thu thập thông tin};
+    \node[box, right=of s4] (s5) {Xác nhận};
+    \node[box, right=of s5, fill=medgreen!25, draw=medgreen] (s6) {Cấp số \& Phiếu PDF};
+
+    \draw[arr] (s1) -- (s2);
+    \draw[arr] (s2) -- (s3);
+    \draw[arr] (s3) -- (s4);
+    \draw[arr] (s4) -- (s5);
+    \draw[arr] (s5) -- (s6);
+  \end{tikzpicture}
+  \end{center}
+  \vspace{0.2cm}
+  \begin{block}{Mô tả}
+    Hệ thống sử dụng \textbf{máy trạng thái hữu hạn (5 trạng thái)} để
+    điều phối hội thoại. Ở mỗi bước, AI sẽ hiểu ý bệnh nhân,
+    trích xuất thông tin cần thiết và quyết định bước tiếp theo.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Cách vận hành - Tổng quan hệ thống}
+  \begin{center}
+  \begin{tikzpicture}[
+      node distance=0.5cm and 0.8cm,
+      box/.style={rectangle, rounded corners, draw=medblue, fill=medblue!10,
+                  thick, minimum height=0.9cm, text width=3.2cm, align=center,
+                  font=\small},
+      user/.style={rectangle, rounded corners, draw=medgreen, fill=medgreen!15,
+                  thick, minimum height=0.9cm, text width=2.8cm, align=center,
+                  font=\small},
+      arr/.style={->, thick, medblue, >=stealth}
+    ]
+    \node[user] (u) {Bệnh nhân \\ (trình duyệt web)};
+    \node[box, right=1.5cm of u] (f) {Giao diện chat};
+    \node[box, right=1.5cm of f] (b) {Máy chủ xử lý + AI};
+    \node[box, below=0.8cm of b] (db) {Cơ sở dữ liệu \\ bệnh nhân};
+    \node[box, below=0.8cm of f] (pdf) {Phiếu khám PDF};
+
+    \draw[arr] (u) -- (f);
+    \draw[arr] (f) -- (b);
+    \draw[arr] (b) -- (f);
+    \draw[arr] (b) -- (db);
+    \draw[arr] (b.south west) .. controls +(down:0.7) and +(right:0.7) .. (pdf.east);
+  \end{tikzpicture}
+  \end{center}
+  \begin{itemize}
+    \item \textbf{Bệnh nhân} trò chuyện qua giao diện web thân thiện.
+    \item \textbf{Máy chủ AI} hiểu ngôn ngữ, phân tích triệu chứng, gợi ý khoa.
+    \item \textbf{Cơ sở dữ liệu} lưu thông tin bệnh nhân \& số thứ tự.
+    \item \textbf{Phiếu khám PDF} được in ra để bệnh nhân mang đến khoa.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{14 khoa khám được hỗ trợ}
+  \scriptsize
+  \begin{columns}[T]
+    \column{0.5\textwidth}
+    \begin{tabular}{ll}
+      \toprule
+      \textbf{Khoa} & \textbf{Triệu chứng điển hình} \\
+      \midrule
+      Khoa Nội         & Sốt, mệt mỏi, huyết áp \\
+      Khoa Ngoại       & Chấn thương, vết thương \\
+      Khoa Nhi         & Trẻ em dưới 16 tuổi \\
+      Khoa Sản         & Thai sản, phụ khoa \\
+      Khoa Mắt         & Mắt mờ, đau mắt \\
+      Khoa Tai Mũi Họng & Đau họng, viêm tai \\
+      Khoa Da Liễu     & Nổi mẩn, ngứa, dị ứng \\
+      \bottomrule
+    \end{tabular}
+    \column{0.5\textwidth}
+    \begin{tabular}{ll}
+      \toprule
+      \textbf{Khoa} & \textbf{Triệu chứng điển hình} \\
+      \midrule
+      Khoa Răng Hàm Mặt & Đau răng, sâu răng \\
+      Khoa Tim Mạch    & Đau ngực, khó thở \\
+      Khoa Xương Khớp  & Đau khớp, đau lưng \\
+      Khoa Thần Kinh   & Đau đầu, chóng mặt \\
+      Khoa Hô Hấp      & Ho, khó thở, hen \\
+      Khoa Tiêu Hóa    & Đau bụng, tiêu chảy \\
+      Khoa Tiết Niệu   & Tiểu buốt, tiểu ra máu \\
+      \bottomrule
+    \end{tabular}
+  \end{columns}
+  \vspace{0.4cm}
+  \normalsize
+  \begin{block}{Định dạng số thứ tự}
+    \texttt{\{MÃ\_KHOA\}-\{YYYYMMDD\}-\{STT\}} \\
+    Ví dụ: \texttt{THANKINH-20260320-001} -- bệnh nhân số 1, Khoa Thần Kinh, ngày 20/03/2026
+  \end{block}
+\end{frame}
+
+% =========================================================
+\section{Kết quả}
+% =========================================================
+
+\begin{frame}{Kết quả đạt được}
+  \begin{columns}[T]
+    \column{0.5\textwidth}
+      \textbf{Về mặt sản phẩm}
+      \begin{itemize}
+        \item Hoàn thành chatbot hoạt động ổn định.
+        \item Hỗ trợ đầy đủ 14 khoa khám tại trung tâm.
+        \item Hiểu và trả lời tiếng Việt tự nhiên.
+        \item Tự động sinh phiếu đăng ký dạng PDF.
+        \item Lưu trữ thông tin bệnh nhân có hệ thống.
+      \end{itemize}
+    \column{0.5\textwidth}
+      \textbf{Về mặt vận hành}
+      \begin{itemize}
+        \item Thời gian phản hồi mỗi lượt: vài giây.
+        \item Chạy offline, không phụ thuộc internet.
+        \item Giao diện web chạy trên trình duyệt bất kỳ.
+        \item Dễ mở rộng thêm khoa / triệu chứng mới.
+      \end{itemize}
+  \end{columns}
+  \vspace{0.3cm}
+  \begin{exampleblock}{Ví dụ đầu ra}
+    Bệnh nhân nhập: \textit{``Tôi bị đau đầu và chóng mặt mấy hôm nay''} \\
+    Chatbot gợi ý: \textbf{Khoa Thần Kinh} $\rightarrow$ thu thập họ tên, năm sinh
+    $\rightarrow$ cấp số \texttt{THANKINH-20260405-001} $\rightarrow$ xuất phiếu PDF.
+  \end{exampleblock}
+\end{frame}
+
+\begin{frame}{Hiệu quả kỳ vọng khi triển khai}
+  \begin{itemize}
+    \item \textbf{Giảm tải} cho nhân viên tiếp tân: bệnh nhân tự đăng ký trước.
+    \item \textbf{Rút ngắn thời gian} chờ đợi, xếp hàng tại quầy.
+    \item \textbf{Phân luồng chính xác}: bệnh nhân đến đúng khoa ngay từ đầu.
+    \item \textbf{Chuẩn hóa dữ liệu}: toàn bộ thông tin được lưu trữ điện tử.
+    \item \textbf{Bước đầu chuyển đổi số} cho Trung tâm Y tế TP Cao Lãnh.
+  \end{itemize}
+  \vspace{0.3cm}
+  \begin{block}{Hướng phát triển tiếp theo}
+    \begin{itemize}
+      \item Tích hợp nhận dạng giọng nói (cho người lớn tuổi).
+      \item Kết nối hệ thống bệnh án điện tử của trung tâm.
+      \item Mở rộng triển khai trên thiết bị kiosk tại sảnh tiếp đón.
+    \end{itemize}
+  \end{block}
+\end{frame}
+
+% =========================================================
+\begin{frame}
+  \begin{center}
+    {\Huge \color{medblue} \textbf{Cảm ơn Thầy/Cô đã lắng nghe!}}\\[1cm]
+    {\Large Kính mong nhận được góp ý từ Thầy/Cô}\\[1.5cm]
+    {\large \textbf{Hoàng Tiến Đạt}}\\
+    {\small Thực tập sinh -- Trung tâm Y tế TP Cao Lãnh}
+  \end{center}
+\end{frame}
+
+\end{document}
