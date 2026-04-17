@@ -11,8 +11,10 @@ DATABASE_PATH = DATABASE_DIR / "medical_chatbot.db"
 KNOWLEDGE_BASE_DIR = BASE_DIR / "knowledge_base"
 
 # ===================== OLLAMA =====================
-OLLAMA_BASE_URL = "http://localhost:11434"
-OLLAMA_MODEL = "qwen3:4b"
+import os
+OLLAMA_BASE_URL = os.getenv("OLLAMA_BASE_URL", "http://localhost:11434")
+# Sau khi train xong, bạn có thể đổi thành "qwen-medical:latest"
+OLLAMA_MODEL = os.getenv("OLLAMA_MODEL", "qwen3:8b")
 
 # ===================== RAG =====================
 EMBEDDING_MODEL = "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"

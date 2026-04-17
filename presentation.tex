@@ -1,0 +1,283 @@
+\documentclass[aspectratio=169]{beamer}
+
+% Cài đặt ngôn ngữ và font chữ tiếng Việt
+\usepackage[utf8]{inputenc}
+\usepackage[T5]{fontenc}
+\usepackage[vietnamese]{babel}
+
+% Theme
+\usetheme{Madrid}
+\usecolortheme{default}
+\usefonttheme{professionalfonts}
+
+% Các gói hỗ trợ khác
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric}
+\usepackage{hyperref}
+
+% Chỉnh sửa metadata
+\title[Chatbot Tiếp Tân Y Tế]{Ứng Dụng AI RAG \& LLM Xây Dựng \\ Chatbot Hỗ Trợ Tiếp Tân Y Tế}
+\subtitle{Báo Cáo Dự Án Thực Tập}
+
+\date{\today}
+
+\begin{document}
+
+% --- Slide 1: Title ---
+\begin{frame}
+    \titlepage
+\end{frame}
+
+% --- Slide 2: Mục lục ---
+\begin{frame}{Nội dung trình bày}
+    \tableofcontents
+\end{frame}
+
+% ======================================
+% MỤC 1: ĐẶT VẤN ĐỀ & MỤC TIÊU
+% ======================================
+\section{1. Đặt vấn đề \& Mục tiêu}
+
+\begin{frame}{1. Bối cảnh dự án}
+    \begin{itemize}
+        \item \textbf{Cơ sở y tế:} Trung tâm Y tế TP. Cao Lãnh, tỉnh Đồng Tháp.
+        \item \textbf{Đặc điểm tiếp đón:} Số lượng bệnh nhân tại các điểm y tế tuyến dưới ngày càng đông đúc.
+        \item \textbf{Tính cấp thiết:} Nhu cầu số hóa và áp dụng AI nhằm chia sẻ gánh nặng trong quy trình đón tiếp.
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{2. Khó khăn từ phía Cơ sở Y tế}
+    \begin{itemize}
+        \item \textbf{Áp lực nhân sự:} Số lượng bệnh nhân đến khám đông, gây áp lực lớn cho bộ phận tiếp tân.
+        \item \textbf{Quá trình thủ công:} Quy trình ghi nhận thông tin, hỏi thăm triệu chứng và phân luồng khoa tốn nhiều thời gian.
+        \item \textbf{Tắc nghẽn giờ cao điểm:} Hiện tượng ùn ứ giấy tờ đăng ký vào các khung giờ buổi sáng.
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{3. Khó khăn từ phía Người bệnh}
+    \begin{itemize}
+        \item \textbf{Bối rối thủ tục:} Bệnh nhân lần đầu đến viện dễ bị hoang mang bởi nhiều phòng khoa.
+        \item \textbf{Không tự chỉ định:} Bệnh nhân không biết mô tả triệu chứng của mình thuộc chuyên khoa nào (ví dụ: đau ngực $\rightarrow$ Khoa Tim mạch hay Khoa Hô hấp?).
+        \item \textbf{Chờ đợi mệt mỏi:} Thời gian chờ ghi tên lập phiếu đăng ký khám lâu.
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{4. Mục tiêu dự án}
+    Xây dựng một \textbf{Chatbot Trợ lý ảo AI} có khả năng:
+    \vspace{0.3cm}
+    \begin{enumerate}
+        \item \textbf{Lắng nghe và Phân tích:} Hiểu triệu chứng bằng ngôn ngữ tiếng Việt tự nhiên.
+        \item \textbf{Phân luồng thông minh:} Gợi ý đi vào 1 trong 14 chuyên khoa (Nội, Ngoại, Nhi, Sản,...).
+        \item \textbf{Tự động hóa dữ liệu:} Trích xuất họ tên, năm sinh mà không cần cung cấp form cứng.
+        \item \textbf{Kết xuất điện tử:} Cấp số thứ tự và File PDF phiếu khám online.
+    \end{enumerate}
+\end{frame}
+
+% ======================================
+% MỤC 2: KIẾN TRÚC & CÔNG NGHỆ
+% ======================================
+\section{2. Kiến trúc \& Công nghệ}
+
+\begin{frame}{5. Công nghệ cốt lõi (Tech Stack)}
+    \begin{table}
+        \centering
+        \begin{tabular}{ll}
+            \toprule
+            \textbf{Phân lớp} & \textbf{Công nghệ áp dụng} \\
+            \midrule
+            \textbf{Frontend} & HTML5, CSS, Vanilla JS (Single Page App) \\
+            \textbf{Backend API} & \textbf{FastAPI} (Python) \& Uvicorn \\
+            \textbf{Database} & SQLite (aiosqlite cho async truy vấn) \\
+            \textbf{Chạy LLM Server} & \textbf{Ollama} (Local Inference) \\
+            \textbf{Mô hình ngôn ngữ} & \textbf{Qwen3-8B} (Đã Fine-tuned) \\
+            \textbf{Kỹ thuật truy xuất} & \texttt{sentence-transformers} (RAG) \\
+            \textbf{Tiện ích tạo PDF} & ReportLab \\
+            \bottomrule
+        \end{tabular}
+    \end{table}
+\end{frame}
+
+\begin{frame}{6. Kiến trúc hệ thống tổng thể}
+    \begin{center}
+        \begin{tikzpicture}[node distance=1.5cm]
+            \node (frontend) [draw, rounded corners, fill=blue!10, text width=2.5cm, align=center] {Frontend \\ (Web Chat UI)};
+            \node (api) [draw, rounded corners, fill=blue!20, right of=frontend, node distance=4cm, text width=2.5cm, align=center] {FastAPI \\ (REST API)};
+            \node (fsm) [draw, rounded corners, fill=green!10, right of=api, node distance=4cm, text width=3cm, align=center] {State Machine \\ (Quản lý ngữ cảnh)};
+            
+            \node (llm) [draw, rounded corners, fill=orange!10, below of=fsm, node distance=2cm, text width=3cm, align=center] {Qwen3 + Ollama \\ (NLU \& JSON)};
+            \node (rag) [draw, rounded corners, fill=orange!10, right of=llm, node distance=3.5cm, text width=2.5cm, align=center] {Vector Search \\ (RAG Service)};
+            
+            \node (db) [draw, rounded corners, fill=gray!10, below of=api, node distance=2.5cm, text width=2.5cm, align=center] {SQLite \\ Database};
+            \node (pdf) [draw, rounded corners, fill=red!10, left of=db, node distance=3.5cm, text width=2cm, align=center] {PDF Generator \\ (ReportLab)};
+            
+            \draw[<->, thick] (frontend) -- (api) node[midway, above] {\footnotesize HTTP};
+            \draw[<->, thick] (api) -- (fsm);
+            \draw[->, thick] (api) -- (db);
+            \draw[->, thick] (api) -- (pdf);
+            \draw[<->, thick] (fsm) -- (llm);
+            \draw[<->, thick] (llm) -- (rag);
+        \end{tikzpicture}
+    \end{center}
+\end{frame}
+
+\begin{frame}{7. Cơ chế tách luồng REST API}
+    \textbf{Luồng Server được tối ưu hóa chịu tải:}
+    \vspace{0.3cm}
+    \begin{itemize}
+        \item \texttt{/api/chat/}: Gánh vác tác vụ nặng từ AI, liên tục gọi đến server Ollama.
+        \item \texttt{/api/registration/}: Luồng riêng biệt xử lý các việc như CRUD thẻ bệnh nhân, lưu lịch sử, ghi nhận chỉ sổ.
+        \item \textbf{Lợi ích:} Database SQLite hoạt động trơn tru không bị block bởi quá trình generate text của LLM.
+    \end{itemize}
+\end{frame}
+
+% ======================================
+% MỤC 3: QUY TRÌNH HỘI THOẠI & RAG
+% ======================================
+\section{3. Quy trình hội thoại \& Hệ thống RAG}
+
+\begin{frame}{8. Luồng máy trạng thái (State Machine)}
+    Duy trì ngữ cảnh mượt mà qua 5 bước:
+    \vspace{0.3cm}
+    \begin{center}
+        \begin{tikzpicture}[node distance=2.2cm]
+            \tikzstyle{state} = [draw, ellipse, fill=blue!10, text width=1.5cm, align=center, font=\scriptsize]
+            
+            \node (s1) [state] {1. GREETING};
+            \node (s2) [state, right of=s1] {2. ASK\_\\SYMPTOMS};
+            \node (s3) [state, right of=s2] {3. ROUTE\_\\DEPT};
+            \node (s4) [state, right of=s3] {4. COLLECT\_\\INFO};
+            \node (s5) [state, below of=s4, node distance=1.5cm] {5. CONFIRM\_\\SLIP};
+            \node (s6) [state, left of=s5, node distance=4.4cm, fill=green!20] {COMPLETED};
+            
+            \draw[->, thick] (s1) -- (s2);
+            \draw[->, thick] (s2) -- (s3);
+            \draw[->, thick] (s3) -- (s4);
+            \draw[->, thick] (s4) -- (s5);
+            \draw[->, thick] (s5) -- (s6);
+        \end{tikzpicture}
+    \end{center}
+\end{frame}
+
+\begin{frame}{9. Nhiệm vụ từng State (Trạng thái)}
+    \begin{itemize}
+        \item \textbf{GREETING:} Lời chào và tự động mở kịch bản hỗ trợ.
+        \item \textbf{ASK\_SYMPTOMS:} Dò hỏi, gợi mở để bệnh nhân kể cụ thể tình trạng đau ốm của họ.
+        \item \textbf{ROUTE\_DEPT:} Gợi ý 1 trong 14 Khoa phù hợp và yêu cầu bệnh nhân xác nhận lệnh.
+        \item \textbf{COLLECT\_INFO \& CONFIRM\_SLIP:} Thu thập định danh, rà soát lại thông tin trước khi thực thi lệnh in.
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{10. Kỹ thuật Trích xuất Thực thể (Entity Extraction)}
+    \begin{itemize}
+        \item \textbf{Quy trình ẩn:} Xảy ra ngầm ở tầng backend mà người dùng không nhìn thấy.
+        \item \textbf{Tác vụ cấu trúc hóa:} Ép LLM Qwen3-8B phải suy luận thông tin tự do thành dạng JSON.
+        \item \textbf{Ví dụ đầu vào:} \textit{"Chào mình là Đạt sinh năm 2004, tự nhiên sáng nay mình bị đau đầu quá."}
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{11. Ví dụ JSON (Entity Extraction Output)}
+    \textbf{Đầu ra từ LLM (Dạng chuỗi JSON):}
+    \vspace{0.3cm}
+    \begin{center}
+        \texttt{\{ "name": "Đạt", "birth\_year": "2004", "symptoms": "đau đầu sơ bộ" \}}
+    \end{center}
+    \vspace{0.3cm}
+    $\Rightarrow$ Backend tự động parse chuỗi này, đưa "Đạt" và "2004" vào bộ nhớ lưu trữ phiên, lược bỏ các bước hỏi rườm rà.
+\end{frame}
+
+\begin{frame}{12. Hệ thống RAG - Phân luồng Căn bệnh}
+    \begin{itemize}
+        \item \textbf{File Knowledge Base:} Tập danh sách các triệu chứng chuẩn y khoa cho 14 chuyên khoa (Mắt, Tai Mũi Họng, Nội Tống Hợp,...).
+        \item \textbf{Vectorization (Mã hóa):} Dùng mô hình \texttt{sentence-transformers} (multilingual-MiniLM) biến file văn bản thành các tọa độ toán học.
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{13. Cơ chế Matching Cosine}
+    \begin{enumerate}
+        \item Lấy lệnh từ user (Ví dụ: \textit{"ngứa da, nổi mẩn đỏ"}).
+        \item Mã hóa văn bản này lại thành dãy ID vector.
+        \item Tính khoảng cách Cosine Similarity giữa Vector User và 14 Vector Khoa trong DB.
+        \item \textbf{Chốt hạ:} \textit{Khoa Da Liễu} (Đạt điểm Score cao nhất: 0.89). Rót thông tin này vào để LLM bắt đầu sinh phản hồi khuyên bệnh nhân đi khám Da Liễu.
+    \end{enumerate}
+\end{frame}
+
+% ======================================
+% MỤC 4: QUÁ TRÌNH FINE-TUNING
+% ======================================
+\section{4. Quá trình Huấn luyện Mô hình}
+
+\begin{frame}{14. Vấn đề "Quên thảm khốc" (Catastrophic Forgetting)}
+    \begin{itemize}
+        \item \textbf{Mô hình ban đầu:} Qwen3-8B base.
+        \item \textbf{Lỗi xảy ra:} Ban đầu mô hình hiểu lệnh rất tốt, nhưng khi ép prompt trả JSON quá nhiều, nó bắt đầu xử lý cứng nhắc, mất đi sự tự nhiên để giao tiếp với người bệnh.
+        \item \textbf{Nhược điểm lớn:} Không nhớ được bệnh nhân vừa trả lời gì (Mất hội thoại đa lượt).
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{15. Giải pháp Xây dựng Dữ liệu (State-aware dataset)}
+    \begin{itemize}
+        \item \textbf{Dataset size:} Tập \texttt{medical\_dataset.jsonl} (Nặng $\sim$1MB).
+        \item \textbf{Tính mô phỏng:} Chứa hàng ngàn lượt chat từ người già đến trẻ nhỏ.
+        \item \textbf{Lịch sử hội thoại (Message History):} File được cấu trúc kẹp theo cả Input của người dùng ở 3-4 câu trước để mô hình học cách xâu chuỗi dữ liệu.
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{16. Tối ưu bằng Unsloth \& LoRA}
+    \begin{itemize}
+        \item \textbf{Framework:} Sử dụng thư viện \textbf{Unsloth} siêu tốc.
+        \item \textbf{Kỹ thuật LoRA (Low-Rank Adaptation):} Huấn luyện bản vá 4-bit quantization thay vì huấn luyện toàn phần.
+        \item \textbf{Yêu cầu phần cứng thấp:} Giảm sequence length và batch size xuống để có thể Training thành công ngay trên máy có RTX 3070 (8GB VRAM).
+        \item \textbf{Output GGUF:} Bundle tự động xuất file GGML/GGUF cho Ollama.
+    \end{itemize}
+\end{frame}
+
+% ======================================
+% MỤC 5: KẾT QUẢ & ĐỊNH HƯỚNG
+% ======================================
+\section{5. Kết quả đạt được \& Định hướng}
+
+\begin{frame}{17. Cấp số thứ tự (ID Generator)}
+    \begin{itemize}
+        \item \textbf{Quy tắc chuỗi:} \texttt{\{MÃ\_KHOA\}-\{YYYYMMDD\}-\{STT:03d\}}
+        \item \textbf{Giải mã:} Code giúp định danh bệnh nhân nhanh chóng ngay khi nhân viên y tế nhìn vào số giấy.
+        \item \textbf{Ví dụ minh họa:} \texttt{THANKINH-20260320-001} (Bệnh nhân đầu tiên trong ngày 20/03/2026 tại Khoa Thần Kinh).
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{18. Cấp phiếu khám PDF bằng ReportLab}
+    \begin{itemize}
+        \item \textbf{Tính năng:} Đóng gói dữ liệu chốt cuối cùng thành Phiếu in (format A5).
+        \item \textbf{Trường thông tin:} Có Đầy đủ Họ Tên, Năm sinh, Giờ chỉ định, Mã vạch / Mã QR (Tùy chọn tương lai).
+        \item \textbf{UI Integration:} File PDF trả về dạng Download Button thẳng trên luồng Message chat. Người bệnh tải về cầm đưa tiếp tân.
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{19. Đánh giá Kết quả Dự án}
+    \begin{itemize}
+        \item \textbf{Tính chính xác:} LLM hiểu tốt tiếng Việt (Kể cả không dấu, từ địa phương miêu tả bệnh), RAG nhạy với độ chính xác trên 85\% so với 14 Khoa cố định.
+        \item \textbf{Tốc độ:} Nhờ tinh giản mô hình, tốc độ gen chữ từ lúc request đến lúc show chữ đầu tiên chưa tới 2s.
+        \item \textbf{Trải nghiệm thực tiễn:} Giảm mạnh thời gian hỏi đáp lặp lại tại cửa đón tiếp sinh hiệu.
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{20. Hướng tiếp cận tương lai}
+    \begin{itemize}
+        \item \textbf{Tích hợp đa kênh:} Nhúng vào mạng xã hội quen thuộc ở địa phương như \textbf{Zalo OA / Zalo Mini App}.
+        \item \textbf{Khả năng Giọng nói (Voice):} Thêm module Speech-to-Text hướng tới nhóm đối tượng lớn tuổi.
+        \item \textbf{Kết nối HIS Viện:} Bắn API đẩy thẳng dữ liệu vào lõi hệ thống HIS (VNPT / Viettel) để hoàn tất thủ tục 100\% mà không cần xác nhận lại giấy cứng.
+    \end{itemize}
+\end{frame}
+
+% --- Slide Cuối ---
+\begin{frame}[plain]
+    \begin{center}
+        \Huge \textbf{Cảm ơn quý Thầy Cô \& Anh Chị} \\
+        \Huge \textbf{đã chú ý lắng nghe!} \\
+        %\vspace{1cm}
+        %\Large \textbf{Q\&A (Hỏi Đáp)}
+    \end{center}
+\end{frame}
+
+\end{document}

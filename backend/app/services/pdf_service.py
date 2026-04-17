@@ -26,13 +26,30 @@ _FONT_NAME = "Helvetica"  # Fallback
 _FONT_BOLD = "Helvetica-Bold"
 
 def _try_register_vietnamese_font():
-    """Thử đăng ký font hỗ trợ tiếng Việt (DejaVuSans)."""
+    """Thử đăng ký font hỗ trợ tiếng Việt (Ưu tiên Arial trên Windows)."""
     global _FONT_NAME, _FONT_BOLD
+    
+    # 1. Thử Arial (Hỗ trợ tiếng Việt tốt nhất trên Windows)
     try:
-        # DejaVuSans hỗ trợ Unicode/Vietnamese tốt
+        win_font = "C:/Windows/Fonts/arial.ttf"
+        win_font_bold = "C:/Windows/Fonts/arialbd.ttf"
+        if os.path.exists(win_font):
+            pdfmetrics.registerFont(TTFont("ArialUnicode", win_font))
+            _FONT_NAME = "ArialUnicode"
+        if os.path.exists(win_font_bold):
+            pdfmetrics.registerFont(TTFont("ArialUnicode-Bold", win_font_bold))
+            _FONT_BOLD = "ArialUnicode-Bold"
+        
+        # Nếu đã tìm thấy font Arial thì return luôn
+        if _FONT_NAME == "ArialUnicode":
+            return
+    except Exception:
+        pass
+
+    # 2. Fallback sang DejaVuSans nếu không có Arial
+    try:
         import reportlab
         font_dir = Path(reportlab.__file__).parent / "fonts"
-        
         dejavu_path = font_dir / "DejaVuSans.ttf"
         dejavu_bold_path = font_dir / "DejaVuSans-Bold.ttf"
         
@@ -42,22 +59,8 @@ def _try_register_vietnamese_font():
         if dejavu_bold_path.exists():
             pdfmetrics.registerFont(TTFont("DejaVuSans-Bold", str(dejavu_bold_path)))
             _FONT_BOLD = "DejaVuSans-Bold"
-            
     except Exception:
-        # Nếu không tìm được font, thử tìm ở system
-        try:
-            # Windows
-            win_font = "C:/Windows/Fonts/arial.ttf"
-            win_font_bold = "C:/Windows/Fonts/arialbd.ttf"
-            if os.path.exists(win_font):
-                pdfmetrics.registerFont(TTFont("ArialUnicode", win_font))
-                _FONT_NAME = "ArialUnicode"
-            if os.path.exists(win_font_bold):
-                pdfmetrics.registerFont(TTFont("ArialUnicode-Bold", win_font_bold))
-                _FONT_BOLD = "ArialUnicode-Bold"
-        except Exception:
-            pass  # Sử dụng Helvetica mặc định
-
+        pass
 
 _try_register_vietnamese_font()
 
